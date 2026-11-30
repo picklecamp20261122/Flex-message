@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>分享 Flex Message</title>
+  <script charset="utf-8" src="https://line-scdn.net"></script>
+  <style>
+    body { font-family: sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; background-color: #f5f5f5; }
+    button { background-color: #06C755; color: white; border: none; padding: 15px 30px; font-size: 18px; border-radius: 8px; cursor: pointer; font-weight: bold; }
+    p { color: #666; margin-top: 15px; font-size: 14px; }
+  </style>
+</head>
+<body>
+
+  <button onclick="sendFlex()">選擇好友或群組發送</button>
+  <p id="status">準備就緒</p>
+
+  <script>
+    // 1. 填入你的 LIFF ID（步驟 3 取得後貼在這裡）
+    const MY_LIFF_ID = "把你的_LIFF_ID_貼在這裡";
+
+    // 2. 填入你做好的 Flex Message JSON（替換掉大括號內的範例）
+    const flexContents = {
+      "type": "bubble",
+      "body": {
+        "type": "box",
+        "layout": "vertical",
+        "contents": [
+          { "type": "text", "text": "請替換成你的 Flex JSON", "weight": "bold", "size": "lg" }
+        ]
+      }
+    };
+
+    // 初始化 LIFF
+    liff.init({ liffId: MY_LIFF_ID }).then(() => {
+      if (!liff.isLoggedIn()) {
+        liff.login();
+      }
+    }).catch(err => {
+      document.getElementById('status').innerText = "初始化失敗：" + err;
+    });
+
+    // 觸發個人帳號選擇好友分享
+    function sendFlex() {
+      if (!liff.isApiAvailable('shareTargetPicker')) {
+        alert("請在手機版 LINE 裡面開啟此連結！");
+        return;
+      }
+
+      liff.shareTargetPicker([
+        {
+          "type": "flex",
+          "altText": "你收到一則訊息", // 通知列顯示的文字，可自行修改
+          "contents": flexContents
+        }
+      ]).then(res => {
+        if (res) {
+          document.getElementById('status').innerText = "發送成功！";
+          liff.closeWindow(); // 發送後自動關閉視窗
+        }
+      }).catch(err => {
+        document.getElementById('status').innerText = "發送失敗：" + err;
+      });
+    }
+  </script>
+</body>
+</html>
