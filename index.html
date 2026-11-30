@@ -17,251 +17,239 @@
   <p id="status">準備就緒</p>
 
   <script>
-    // 1. 2012863711-Qfwvt6SP
     const MY_LIFF_ID = "2012863711-Qfwvt6SP";
 
-    // 2. 填入你做好的 Flex Message JSON（替換掉大括號內的範例）
-    const flexContents = {{
-  "type": "bubble",
-  "hero": {
-    "type": "image",
-    "url": "https://developers-resource.landpress.line.me/fx/img/01_1_cafe.png",
-    "size": "full",
-    "aspectRatio": "20:13",
-    "aspectMode": "cover",
-    "action": {
-      "type": "uri",
-      "uri": "https://line.me/"
-    }
-  },
-  "body": {
-    "type": "box",
-    "layout": "vertical",
-    "contents": [
-      {
-        "type": "text",
-        "text": "匹克營地週二早上固定團",
-        "weight": "bold",
-        "size": "xl"
+    const flexContents = {
+      "type": "bubble",
+      "hero": {
+        "type": "image",
+        "url": "https://developers-resource.landpress.line.me/fx/img/01_1_cafe.png",
+        "size": "full",
+        "aspectRatio": "20:13",
+        "aspectMode": "cover",
+        "action": {
+          "type": "uri",
+          "uri": "https://line.me/"
+        }
       },
-      {
+      "body": {
         "type": "box",
-        "layout": "baseline",
-        "margin": "md",
+        "layout": "vertical",
         "contents": [
           {
-            "type": "icon",
-            "size": "sm",
-            "url": "https://developers-resource.landpress.line.me/fx/img/review_gold_star_28.png"
-          },
-          {
-            "type": "icon",
-            "size": "sm",
-            "url": "https://developers-resource.landpress.line.me/fx/img/review_gold_star_28.png"
-          },
-          {
-            "type": "icon",
-            "size": "sm",
-            "url": "https://developers-resource.landpress.line.me/fx/img/review_gray_star_28.png"
-          },
-          {
-            "type": "icon",
-            "size": "sm",
-            "url": "https://developers-resource.landpress.line.me/fx/img/review_gray_star_28.png"
-          },
-          {
-            "type": "icon",
-            "size": "sm",
-            "url": "https://developers-resource.landpress.line.me/fx/img/review_gray_star_28.png"
-          },
-          {
             "type": "text",
-            "text": "2.0 新手友善場",
-            "size": "sm",
-            "color": "#999999",
+            "text": "匹克營地週二早上固定團",
+            "weight": "bold",
+            "size": "xl"
+          },
+          {
+            "type": "box",
+            "layout": "baseline",
             "margin": "md",
-            "flex": 0
+            "contents": [
+              {
+                "type": "icon",
+                "size": "sm",
+                "url": "https://developers-resource.landpress.line.me/fx/img/review_gold_star_28.png"
+              },
+              {
+                "type": "icon",
+                "size": "sm",
+                "url": "https://developers-resource.landpress.line.me/fx/img/review_gold_star_28.png"
+              },
+              {
+                "type": "icon",
+                "size": "sm",
+                "url": "https://developers-resource.landpress.line.me/fx/img/review_gray_star_28.png"
+              },
+              {
+                "type": "icon",
+                "size": "sm",
+                "url": "https://developers-resource.landpress.line.me/fx/img/review_gray_star_28.png"
+              },
+              {
+                "type": "icon",
+                "size": "sm",
+                "url": "https://developers-resource.landpress.line.me/fx/img/review_gray_star_28.png"
+              },
+              {
+                "type": "text",
+                "text": "2.0 新手友善場",
+                "size": "sm",
+                "color": "#999999",
+                "margin": "md",
+                "flex": 0
+              }
+            ]
+          },
+          {
+            "type": "box",
+            "layout": "vertical",
+            "margin": "lg",
+            "spacing": "sm",
+            "contents": [
+              {
+                "type": "box",
+                "layout": "baseline",
+                "spacing": "sm",
+                "contents": [
+                  {
+                    "type": "text",
+                    "text": "日期",
+                    "color": "#aaaaaa",
+                    "size": "sm",
+                    "flex": 1
+                  },
+                  {
+                    "type": "text",
+                    "text": "12/1(二)",
+                    "wrap": true,
+                    "color": "#666666",
+                    "size": "sm",
+                    "flex": 3
+                  }
+                ]
+              },
+              {
+                "type": "box",
+                "layout": "baseline",
+                "spacing": "sm",
+                "contents": [
+                  {
+                    "type": "text",
+                    "text": "時間",
+                    "color": "#aaaaaa",
+                    "size": "sm",
+                    "flex": 1
+                  },
+                  {
+                    "type": "text",
+                    "text": "9:00 - 12:00",
+                    "wrap": true,
+                    "color": "#666666",
+                    "size": "sm",
+                    "flex": 3
+                  }
+                ]
+              },
+              {
+                "type": "box",
+                "layout": "baseline",
+                "contents": [
+                  {
+                    "type": "text",
+                    "text": "費用",
+                    "flex": 1,
+                    "size": "sm",
+                    "color": "#aaaaaa"
+                  },
+                  {
+                    "type": "text",
+                    "text": "$165",
+                    "wrap": true,
+                    "flex": 3,
+                    "size": "sm",
+                    "color": "#666666"
+                  }
+                ]
+              },
+              {
+                "type": "box",
+                "layout": "baseline",
+                "contents": [
+                  {
+                    "type": "text",
+                    "text": "地點",
+                    "flex": 1,
+                    "size": "sm",
+                    "color": "#aaaaaa"
+                  },
+                  {
+                    "type": "text",
+                    "text": "匹克營地",
+                    "wrap": true,
+                    "flex": 3,
+                    "size": "sm",
+                    "color": "#666666"
+                  }
+                ]
+              },
+              {
+                "type": "box",
+                "layout": "baseline",
+                "contents": [
+                  {
+                    "type": "text",
+                    "text": "人數",
+                    "flex": 3,
+                    "size": "sm",
+                    "color": "#aaaaaa"
+                  },
+                  {
+                    "type": "text",
+                    "text": "6人成團，最多16人",
+                    "wrap": true,
+                    "flex": 9,
+                    "size": "sm",
+                    "color": "#666666"
+                  }
+                ]
+              },
+              {
+                "type": "box",
+                "layout": "baseline",
+                "contents": [
+                  {
+                    "type": "text",
+                    "text": "取消",
+                    "flex": 3,
+                    "size": "sm",
+                    "color": "#aaaaaa"
+                  },
+                  {
+                    "type": "text",
+                    "text": "未滿6人，自動流團。",
+                    "wrap": true,
+                    "flex": 9,
+                    "size": "sm",
+                    "color": "#666666"
+                  }
+                ]
+              }
+            ]
           }
         ]
       },
-      {
+      "footer": {
         "type": "box",
         "layout": "vertical",
-        "margin": "lg",
         "spacing": "sm",
         "contents": [
           {
-            "type": "box",
-            "layout": "baseline",
-            "spacing": "sm",
-            "contents": [
-              {
-                "type": "text",
-                "text": "日期",
-                "color": "#aaaaaa",
-                "size": "sm",
-                "flex": 1
-              },
-              {
-                "type": "text",
-                "text": "12/1(二)",
-                "wrap": true,
-                "color": "#666666",
-                "size": "sm",
-                "flex": 3
-              }
-            ]
+            "type": "button",
+            "style": "link",
+            "height": "sm",
+            "action": {
+              "type": "uri",
+              "label": "活動報名",
+              "uri": "https://reclub.co/m/TWVGQJ"
+            }
           },
           {
-            "type": "box",
-            "layout": "baseline",
-            "spacing": "sm",
-            "contents": [
-              {
-                "type": "text",
-                "text": "時間",
-                "color": "#aaaaaa",
-                "size": "sm",
-                "flex": 1
-              },
-              {
-                "type": "text",
-                "text": "9:00 - 12:00",
-                "wrap": true,
-                "color": "#666666",
-                "size": "sm",
-                "flex": 3
-              }
-            ]
-          },
-          {
-            "type": "box",
-            "layout": "baseline",
-            "contents": [
-              {
-                "type": "text",
-                "text": "費用",
-                "contents": [],
-                "flex": 1,
-                "size": "sm",
-                "color": "#aaaaaa"
-              },
-              {
-                "type": "text",
-                "text": "$165",
-                "contents": [],
-                "wrap": true,
-                "flex": 3,
-                "size": "sm",
-                "color": "#666666"
-              }
-            ]
-          },
-          {
-            "type": "box",
-            "layout": "baseline",
-            "contents": [
-              {
-                "type": "text",
-                "text": "地點",
-                "contents": [],
-                "flex": 1,
-                "size": "sm",
-                "color": "#aaaaaa"
-              },
-              {
-                "type": "text",
-                "text": "匹克營地",
-                "contents": [],
-                "wrap": true,
-                "flex": 3,
-                "size": "sm",
-                "color": "#666666"
-              }
-            ]
-          },
-          {
-            "type": "box",
-            "layout": "baseline",
-            "contents": [
-              {
-                "type": "text",
-                "text": "人數",
-                "contents": [],
-                "flex": 3,
-                "size": "sm",
-                "color": "#aaaaaa"
-              },
-              {
-                "type": "text",
-                "text": "6人成團，最多16人",
-                "contents": [],
-                "wrap": true,
-                "flex": 9,
-                "size": "sm",
-                "color": "#666666"
-              }
-            ]
-          },
-          {
-            "type": "box",
-            "layout": "baseline",
-            "contents": [
-              {
-                "type": "text",
-                "text": "取消",
-                "contents": [],
-                "flex": 3,
-                "size": "sm",
-                "color": "#aaaaaa"
-              },
-              {
-                "type": "text",
-                "text": "未滿6人，自動流團。",
-                "contents": [],
-                "wrap": true,
-                "flex": 9,
-                "size": "sm",
-                "color": "#666666"
-              }
-            ]
+            "type": "button",
+            "style": "link",
+            "height": "sm",
+            "action": {
+              "type": "uri",
+              "label": "俱樂部",
+              "uri": "https://reclub.co/clubs/@pickle-camp-qykviz"
+            }
           }
-        ]
+        ],
+        "flex": 0
       }
-    ]
-  },
-  "footer": {
-    "type": "box",
-    "layout": "vertical",
-    "spacing": "sm",
-    "contents": [
-      {
-        "type": "button",
-        "style": "link",
-        "height": "sm",
-        "action": {
-          "type": "uri",
-          "label": "活動報名",
-          "uri": "https://reclub.co/m/TWVGQJ"
-        }
-      },
-      {
-        "type": "button",
-        "style": "link",
-        "height": "sm",
-        "action": {
-          "type": "uri",
-          "label": "俱樂部",
-          "uri": "https://reclub.co/clubs/@pickle-camp-qykviz"
-        }
-      }
-    ],
-    "flex": 0
-  }
-}
     };
 
-    // 初始化 LIFF
     liff.init({ liffId: MY_LIFF_ID }).then(() => {
       if (!liff.isLoggedIn()) {
         liff.login();
@@ -270,7 +258,6 @@
       document.getElementById('status').innerText = "初始化失敗：" + err;
     });
 
-    // 觸發個人帳號選擇好友分享
     function sendFlex() {
       if (!liff.isApiAvailable('shareTargetPicker')) {
         alert("請在手機版 LINE 裡面開啟此連結！");
@@ -280,13 +267,13 @@
       liff.shareTargetPicker([
         {
           "type": "flex",
-          "altText": "你收到一則訊息", // 通知列顯示的文字，可自行修改
+          "altText": "匹克營地週二早上固定團",
           "contents": flexContents
         }
       ]).then(res => {
         if (res) {
           document.getElementById('status').innerText = "發送成功！";
-          liff.closeWindow(); // 發送後自動關閉視窗
+          liff.closeWindow();
         }
       }).catch(err => {
         document.getElementById('status').innerText = "發送失敗：" + err;
