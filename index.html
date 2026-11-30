@@ -4,17 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>分享 Flex Message</title>
-  <script charset="utf-8" src="https://line-scdn.net"></script>
+  <script charset="utf-8" src="https://static.line-scdn.net/liff/edge/2/sdk.js"></script>
   <style>
     body { font-family: sans-serif; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 100vh; margin: 0; background-color: #f5f5f5; }
     button { background-color: #06C755; color: white; border: none; padding: 15px 30px; font-size: 18px; border-radius: 8px; cursor: pointer; font-weight: bold; }
+    button:disabled { background-color: #a5d6b7; cursor: not-allowed; }
     p { color: #666; margin-top: 15px; font-size: 14px; }
   </style>
 </head>
 <body>
 
-  <button onclick="sendFlex()">選擇好友或群組發送</button>
-  <p id="status">準備就緒</p>
+  <button id="sendBtn" onclick="sendFlex()" disabled>選擇好友或群組發送</button>
+  <p id="status">正在初始化 LIFF...</p>
 
   <script>
     const MY_LIFF_ID = "2012863711-Qfwvt6SP";
@@ -253,14 +254,17 @@
     liff.init({ liffId: MY_LIFF_ID }).then(() => {
       if (!liff.isLoggedIn()) {
         liff.login();
+        return;
       }
+      document.getElementById('sendBtn').disabled = false;
+      document.getElementById('status').innerText = "準備就緒";
     }).catch(err => {
       document.getElementById('status').innerText = "初始化失敗：" + err;
     });
 
     function sendFlex() {
       if (!liff.isApiAvailable('shareTargetPicker')) {
-        alert("請在手機版 LINE 裡面開啟此連結！");
+        alert("目前環境不支援 shareTargetPicker，請在手機版 LINE 中開啟！");
         return;
       }
 
